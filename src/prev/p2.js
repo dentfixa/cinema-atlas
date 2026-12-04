@@ -69,6 +69,20 @@ function camRecipe(kind,t,rev){const c=cam0();const ph=(t%6)/6;let e=ease(clamp(
   case 'roll':c.z=1;c.roll=e*TAU;break;
   case 'passthrough':c.z=lerp(-6,10,e);o.props=[{k:'door',x:0,z:3}];o.subjects=[{x:0,z:13}];break;
   case 'bullettime':{const a=lerp(-1.4,1.4,e);c.x=Math.sin(a)*5;c.z=6-Math.cos(a)*5;c.yaw=-a;o.subjects=[{x:0,z:6,y:0.5}];o.props=[{k:'debris',x:0,z:6}];break;}
+  case 'eyelevel':case 'highangle':case 'shoulder':case 'hiplevel':case 'knee':case 'ground':{const HT={eyelevel:1.6,highangle:4.4,shoulder:1.42,hiplevel:1.0,knee:0.5,ground:0.1};let h=HT[kind];if(rev)h=kind==='eyelevel'?1.42:kind==='shoulder'?1.6:kind==='highangle'?0.45:Math.min(4.4,3.2-h);
+    const q=ease(clamp((ph-0.05)/0.5,0,1));c.y=lerp(1.6,h,q);c.z=kind==='ground'?1.2:2.2;c.x=Math.sin(t*0.4)*0.08;c.fl=kind==='ground'?24:35;
+    if(kind==='ground'){const sz=rev?lerp(4,12,ph):lerp(12,4.2,ph);o.subjects=[{x:0,z:sz,walk:1}];c.pitch=Math.atan2(0.5-c.y,sz-c.z);}
+    else{o.subjects=[{x:0,z:6.2}];const ty=kind==='hiplevel'&&!rev?1.05:1.5;c.pitch=Math.atan2(ty-c.y,6.2-c.z);}
+    o.dof=true;c.focus=6.2-c.z;c.fstop=2.8;o.angleMeter=c.y;break;}
+  case 'pedestal':c.z=1.2;c.y=lerp(0.4,4.2,e);c.pitch=0;o.tower=1;break;
+  case 'zoom':c.z=-3;c.fl=lerp(24,120,e);c.x=0;o.tower=1;break;
+  case 'whiptilt':{c.z=1.2;let k=clamp((ph-0.4)/0.15,0,1);if(rev)k=1-k;c.pitch=lerp(0.75,-0.25,ease(k));o.tower=1;o.vmotion=Math.sin(k*Math.PI);break;}
+  case 'slider':c.z=2;c.x=lerp(-0.9,0.9,e);o.props=[{k:'pillar',x:0.4,z:3.1,w:0.18}];o.dof=true;c.focus=4;c.fstop=2;c.fl=50;break;
+  case 'gimbal':{const sz=lerp(5,20,ph);o.subjects=[{x:0,z:sz,walk:1}];c.z=rev?sz+3.2:sz-3.2;if(rev)c.yaw=Math.PI;c.y=1.15+Math.sin(t*1.3)*0.04;c.x=Math.sin(t*0.5)*0.5;o.props=[{k:'pillar',x:-2.2,z:sz+1,w:0.4},{k:'pillar',x:2.2,z:sz+5,w:0.4}];break;}
+  case 'jib':c.z=-2;c.y=lerp(0.8,5,e);c.x=lerp(-1.6,1.6,e);c.pitch=lerp(0.04,-0.32,e);c.yaw=-c.x*0.1;break;
+  case 'cablecam':c.y=7.5;c.z=rev?lerp(14,-8,ph):lerp(-8,14,ph);c.pitch=-0.42;c.fl=24;o.subjects=[{x:-2,z:8},{x:1.2,z:10},{x:0,z:13},{x:2.4,z:16},{x:-1,z:19}];break;
+  case 'moco':{const pass=Math.floor(t/6)%2;c.z=lerp(-4,1.5,e);c.x=lerp(-1.2,1.2,e);c.yaw=-c.x*0.06;o.subjects=pass?[{x:-0.9,z:6,label:'PASS 1'},{x:0.9,z:6,label:'PASS 2',col:'#2a2430'}]:[{x:-0.9,z:6,label:'PASS 1'}];break;}
+  case 'oth':{const s=rev?-1:1;o.subjects=[{x:0.35*s,z:6.6},{x:-0.75*s,z:2.0,col:'#050506'}];c.z=0.2;c.y=1.0;c.x=-0.25*s+Math.sin(t*0.6)*0.08;c.pitch=0.07;o.dof=true;c.focus=6.4;c.fstop=1.8;c.fl=40;break;}
   case 'topdown':mm=false;break;
   default:c.z=0;}
   return {c,o,mm,ph};}
@@ -83,10 +97,18 @@ function motionSmear(ctx,W,H,k){const tc=tmp(ctx.canvas.width,ctx.canvas.height)
   ctx.save();ctx.setTransform(1,0,0,1,0,0);for(let i=1;i<=6;i++){ctx.globalAlpha=0.22;ctx.drawImage(tc,i*k*tc.width*0.03,0);ctx.drawImage(tc,-i*k*tc.width*0.03,0);}ctx.restore();}
 function zoomBlur(ctx,k){const tc=tmp(ctx.canvas.width,ctx.canvas.height);const tx=tc.getContext('2d');tx.setTransform(1,0,0,1,0,0);tx.drawImage(ctx.canvas,0,0);ctx.save();ctx.setTransform(1,0,0,1,0,0);
   for(let i=1;i<=5;i++){const s=1+i*0.03*k;ctx.globalAlpha=0.18;ctx.drawImage(tc,tc.width*(1-s)/2,tc.height*(1-s)/2,tc.width*s,tc.height*s);}ctx.restore();}
+function vSmear(ctx,k){const tc=tmp(ctx.canvas.width,ctx.canvas.height);const tx=tc.getContext('2d');tx.setTransform(1,0,0,1,0,0);tx.clearRect(0,0,tc.width,tc.height);tx.drawImage(ctx.canvas,0,0);
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);for(let i=1;i<=6;i++){ctx.globalAlpha=0.22;ctx.drawImage(tc,0,i*k*tc.height*0.04);ctx.drawImage(tc,0,-i*k*tc.height*0.04);}ctx.restore();}
+function angleMeter(ctx,W,H,y){const x=W*0.93,top=H*0.2,bot=H*0.72;ctx.save();ctx.fillStyle='rgba(0,0,0,0.5)';ctx.fillRect(x-W*0.035,top-H*0.05,W*0.07,bot-top+H*0.1);ctx.strokeStyle='rgba(255,255,255,0.35)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bot);ctx.stroke();
+  const fs=Math.max(7,W*0.015);ctx.font=`600 ${fs}px sans-serif`;ctx.fillStyle='rgba(255,255,255,0.6)';ctx.textAlign='center';const Y=v=>lerp(bot,top,clamp(v/4.6,0,1));
+  [['눈',1.6],['어깨',1.42],['허리',1.0],['무릎',0.5],['바닥',0.08]].forEach(([l,v])=>{ctx.fillRect(x-4,Y(v),8,1);ctx.fillText(l,x-W*0.022,Y(v)+fs*0.35);});
+  ctx.fillStyle='#ffc45c';ctx.beginPath();ctx.arc(x,Y(y),Math.max(3,W*0.008),0,TAU);ctx.fill();ctx.fillText('CAM',x,top-H*0.02);ctx.restore();}
 function renderCam(ctx,W,H,tech,t,rev){const kind=tech.a.split(':')[1];if(kind==='topdown'){drawTopdown(ctx,W,H,t);hud(ctx,W,H,t,{fl:24,fstop:5.6});return;}
   const r=camRecipe(kind,t,rev);const c=r.c,o=r.o;o.t=t;if(!o.pal)o.pal='night';drawWorld(ctx,W,H,c,o);
   if(o.locked){drawPerson(ctx,W/2,H*1.02,W*0.38,PAL.night,{},t);}
   if(o.hands){ctx.fillStyle='#1a1512';ctx.beginPath();ctx.ellipse(W*0.3,H*1.02,W*0.08,H*0.14,0.4,0,TAU);ctx.ellipse(W*0.7,H*1.02,W*0.08,H*0.14,-0.4,0,TAU);ctx.fill();}
   if(o.motion>0.05){motionSmear(ctx,W,H,o.motion);}
+  if(o.vmotion>0.05){vSmear(ctx,o.vmotion);}
+  if(o.angleMeter!=null){angleMeter(ctx,W,H,o.angleMeter);}
   if(kind==='crashzoom'){const k=clamp(((t%6)/6-0.45)/0.08,0,1);if(k>0&&k<1)zoomBlur(ctx,0.5);}
   fade(ctx,W,H,r.ph);hud(ctx,W,H,t,c);if(r.mm)minimap(ctx,W,H,c,o.subjects);}

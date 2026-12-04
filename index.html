@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CINEMA ATLAS · 영화 촬영기법 & 시네마 필터 아틀라스</title>
-<meta name="description" content="197개 영화 촬영기법(방향 포함) 인터랙티브 뷰파인더 프리뷰, 34종 영화 촬영 필터 실사 비교, AI 영상 프롬프트 조합기.">
+<meta name="description" content="270개 영화 촬영기법(방향 포함)·조명 기법·렌즈 종류 인터랙티브 뷰파인더 프리뷰, 60종 영화 필터·필름 스톡·영화 룩 실사 비교, AI 영상 프롬프트 조합기.">
 <meta property="og:title" content="CINEMA ATLAS · 영화 촬영기법 & 필터 아틀라스">
-<meta property="og:description" content="촬영기법 197 · 영화 필터 34 · 프롬프트 조합기 · 연출 7단계">
+<meta property="og:description" content="촬영기법 270 · 영화 필터 60 · 프롬프트 조합기 · 연출 7단계">
 <meta property="og:image" content="assets/scene-neon.jpg">
 <meta name="theme-color" content="#07070a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ffc45c'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2307070a'/%3E%3C/svg%3E">
@@ -27,8 +27,8 @@
       </div>
     </div>
     <nav class="tabs" id="tabs">
-      <button class="tab on" data-v="tech">🎬 촬영기법 <span class="n" id="nTech">197</span></button>
-      <button class="tab" data-v="filters">🔍 영화 필터 비교 <span class="n" id="nFil">34</span></button>
+      <button class="tab on" data-v="tech">🎬 촬영기법 <span class="n" id="nTech">270</span></button>
+      <button class="tab" data-v="filters">🔍 영화 필터 비교 <span class="n" id="nFil">60</span></button>
       <button class="tab" data-v="combo">🧩 프롬프트 조합기 <span class="n" id="nCombo">0</span></button>
       <button class="tab" data-v="guide">📖 연출 7단계 가이드</button>
     </nav>
@@ -40,12 +40,12 @@
       <div>
         <div class="tc">00:00:00:01 · SHOT LIBRARY</div>
         <h1>느낌으로 말하던 장면을<br><em>영화의 언어</em>로 바꾸세요</h1>
-        <p>카메라 무빙부터 조명·렌즈·편집·연출까지 197개 촬영기법을 <b>살아 움직이는 뷰파인더</b>로 보여줍니다. 모든 기법에 <b>방향(Direction)</b>과 그 심리적 차이, AI 영상·이미지용 영문 프롬프트를 담았습니다.</p>
+        <p>카메라 무빙·앵글부터 조명 기법·렌즈 종류·편집·연출까지 270개 촬영기법을 <b>살아 움직이는 뷰파인더</b>로 보여줍니다. 모든 기법에 <b>방향(Direction)</b>과 그 심리적 차이, AI 영상·이미지용 영문 프롬프트를 담았습니다.</p>
       </div>
       <div class="stats">
-        <div class="stat"><b id="sTech">197</b><span>촬영기법</span></div>
+        <div class="stat"><b id="sTech">270</b><span>촬영기법</span></div>
         <div class="stat"><b>15</b><span>세부 차원</span></div>
-        <div class="stat"><b id="sFil">34</b><span>영화 필터</span></div>
+        <div class="stat"><b id="sFil">60</b><span>영화 필터</span></div>
         <div class="stat"><b>3</b><span>실사 베이스 씬</span></div>
       </div>
     </div>
@@ -53,7 +53,7 @@
     <div class="filters" id="dChips"></div>
     <div class="toolbar"><span id="tCount"></span>
       <span class="row"><select class="sel" id="lvSel"><option value="">난이도 전체</option><option value="1">기초</option><option value="2">중급</option><option value="3">고급</option></select>
-      <select class="sel" id="srcSel"><option value="">출처 전체</option><option value="24f">24frames 수록 기법</option><option value="add">보강 기법 (추가)</option></select></span></div>
+      <select class="sel" id="srcSel"><option value="">출처 전체</option><option value="24f">24frames 수록 기법</option><option value="add">보강 기법 (추가)</option><option value="add2">리서치 추가 기법 (12/04)</option></select></span></div>
     <div class="grid" id="tGrid"></div>
   </section>
 
@@ -62,7 +62,7 @@
       <div>
         <div class="tc">00:00:00:02 · LENS FILTER LAB</div>
         <h1>정상 사진 vs <em>필터 1 · 필터 2 · 필터 3 …</em></h1>
-        <p>영화 현장의 물리 광학 필터와 필름 스톡·LUT 34종을 같은 실사 사진에 픽셀 단위로 적용해 나란히 비교합니다. 카드를 누르면 원본과 드래그 슬라이더로 비교하고, 강도(0~150%)를 조절할 수 있습니다. 내 사진을 올려 테스트해 보세요(사진은 브라우저 안에서만 처리되며 업로드되지 않습니다).</p>
+        <p>영화 현장의 물리 광학 필터와 필름 스톡·영화별 색보정 룩 60종을 같은 실사 사진에 픽셀 단위로 적용해 나란히 비교합니다. 카드를 누르면 원본과 드래그 슬라이더로 비교하고, 강도(0~150%)를 조절할 수 있습니다. 내 사진을 올려 테스트해 보세요(사진은 브라우저 안에서만 처리되며 업로드되지 않습니다).</p>
       </div>
     </div>
     <div class="scenes" id="scenes"></div>
@@ -104,7 +104,7 @@
     <div class="steps" id="steps"></div>
   </section>
 </main>
-<footer><div class="wrap">CINEMA ATLAS · 24frames.art(166개 기법)를 기반으로 전수 조사 후 31개 실전 기법을 보강·재구성했습니다. 프리뷰 애니메이션과 필터 렌더링은 모두 브라우저 Canvas로 실시간 생성되며, 베이스 사진 3장은 AI로 생성한 저작권 무관 이미지입니다. 필터 결과는 광학 원리를 근사한 시뮬레이션으로 실제 필터·필름과 차이가 있을 수 있습니다. 영화 예시는 널리 알려진 대표 사례입니다.</div></footer>
+<footer><div class="wrap">CINEMA ATLAS · 24frames.art(166개 기법)를 기반으로 전수 조사 후 31개 실전 기법을 보강했고, 2026년 12월 StudioBinder·ASC(미국촬영감독협회)·Kodak·Tiffen·위키백과 등 공개 자료를 조사해 기법 73개(카메라 앵글·조명 기법·렌즈 종류 포함)와 필터·필름 스톡·영화 룩 26종을 추가했습니다. 추가 항목은 상세 창 아래 "조사 출처"에서 원문 링크를 확인할 수 있습니다. 프리뷰 애니메이션과 필터 렌더링은 모두 브라우저 Canvas로 실시간 생성되며, 베이스 사진 3장은 AI로 생성한 저작권 무관 이미지입니다. 필터 결과는 광학 원리를 근사한 시뮬레이션으로 실제 필터·필름과 차이가 있을 수 있습니다. 영화 예시는 널리 알려진 대표 사례입니다.</div></footer>
 
 <div class="modal" id="mT"><div class="mbox" id="mTbox"></div></div>
 <div class="modal" id="mF"><div class="mbox" id="mFbox"></div></div>

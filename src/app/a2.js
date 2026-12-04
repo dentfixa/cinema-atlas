@@ -22,7 +22,7 @@ async function renderFilters(){renderScenes();chipsF();const B=await getBase(S.s
   const oc=document.createElement('div');oc.className='fcard orig';oc.innerHTML=`<div class="ph"><canvas></canvas><span class="lab">정상 사진 · ORIGINAL</span></div><div class="fb"><h3>정상 사진 (필터 없음)</h3><div class="en">No filter · Reference</div><div class="cat">비교 기준 원본</div></div>`;
   const ocv=oc.querySelector('canvas');ocv.width=B.small.width;ocv.height=B.small.height;ocv.getContext('2d').putImageData(B.small,0,0);g.appendChild(oc);
   list.forEach((f,i)=>{const c=document.createElement('div');c.className='fcard';const key=`${S.scene}|${f.id}|${gridStr}`;c.dataset.key=key;
-    c.innerHTML=`<div class="ph"><canvas width="640" height="360"></canvas><span class="lab">필터 ${i+1}</span><div class="spin">렌더링…</div></div><div class="fb"><h3>${esc(f.ko)}</h3><div class="en">${esc(f.en)}</div><div class="cat">${esc(FX.CATS[f.cat])}</div></div>`;
+    c.innerHTML=`<div class="ph"><canvas width="640" height="360"></canvas><span class="lab">필터 ${i+1}</span><div class="spin">렌더링…</div></div><div class="fb"><h3>${esc(f.ko)}</h3><div class="en">${esc(f.en)}</div><div class="cat">${esc(FX.CATS[f.cat])}${f.ref?' <span class="tag add2">NEW</span>':''}</div></div>`;
     c.onclick=()=>openFilter(f,i+1);g.appendChild(c);const job={card:c,f,B,scene:S.scene,vis:false};fQueue.push(job);if(fIO)fIO.observe(c);else job.vis=true;});
   if(!list.length)g.insertAdjacentHTML('beforeend','<div class="empty">해당 검색어의 필터가 없습니다.</div>');pump();}
 /* filter modal */
@@ -39,6 +39,7 @@ async function openFilter(f,idx){const B=await getBase(S.scene);const box=$('#mF
     <div class="blk"><h4>OPTICS · 광학 원리</h4><p>${esc(f.how)}</p></div>
     <div class="blk"><h4>USE · 대표 사용처 / 영화 예시</h4><p>${esc(f.use)}</p></div>
     <div class="blk"><h4>AI PROMPT KEYWORDS</h4><textarea class="prompt" id="fkw" spellcheck="false">${esc(f.kw)}</textarea><div class="row" style="margin-top:8px"><button class="btn pri" id="fCopy">📋 복사</button><button class="btn" id="fAdd">＋ Combo에 담기</button></div></div>
+    ${refBlock(f.ref)}
     <div class="blk"><h4>TAGS</h4><p>${f.tags.split(',').map(s=>'#'+esc(s)).join(' ')}</p></div></div>`;
   const before=box.querySelector('.before'),after=box.querySelector('.after'),sb=box.querySelector('.sb'),sa=box.querySelector('.sa');[before,after,sb,sa].forEach(c=>{c.width=full.width;c.height=full.height;});
   before.getContext('2d').putImageData(full,0,0);sb.getContext('2d').putImageData(full,0,0);

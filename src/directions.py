@@ -86,3 +86,6 @@ def get(anim):
     if anim in D: return D[anim]
     fam=anim.split(':')[0]+':*'
     return D[fam]
+# 2차 보강 기법 방향 데이터
+import directions2 as _d2
+D.update(_d2.D2)

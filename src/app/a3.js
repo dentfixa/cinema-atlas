@@ -1,9 +1,9 @@
 /* ---------- combo studio ---------- */
 const SLOTS=[
- {k:'cam',ko:'카메라 무빙',dims:['Camera Move'],lab:'Camera'},
+ {k:'cam',ko:'카메라 무빙 · 앵글',dims:['Camera Move','Camera Angle'],lab:'Camera'},
  {k:'size',ko:'샷 사이즈',dims:['Shot Size'],lab:'Framing'},
- {k:'lens',ko:'렌즈 · 초점',dims:['Lens'],lab:'Lens'},
- {k:'light',ko:'조명',dims:['Lighting'],lab:'Lighting'},
+ {k:'lens',ko:'렌즈 · 초점 · 렌즈 종류',dims:['Lens','Lens Type'],lab:'Lens'},
+ {k:'light',ko:'조명 기법',dims:['Lighting'],lab:'Lighting'},
  {k:'color',ko:'색감 · 스타일',dims:['Color','Style','Genre','Texture'],lab:'Look'},
  {k:'comp',ko:'구도',dims:['Composition'],lab:'Composition'},
  {k:'pace',ko:'편집 · 페이싱',dims:['Pacing','Transition','Directing','Sound','Screenwriting','AI Workflow'],lab:'Editing'}];
