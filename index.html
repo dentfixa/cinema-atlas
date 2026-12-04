@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CINEMA ATLAS · 영화 촬영기법 & 시네마 필터 아틀라스</title>
+<meta name="description" content="197개 영화 촬영기법(방향 포함) 인터랙티브 뷰파인더 프리뷰, 34종 영화 촬영 필터 실사 비교, AI 영상 프롬프트 조합기.">
+<meta property="og:title" content="CINEMA ATLAS · 영화 촬영기법 & 필터 아틀라스">
+<meta property="og:description" content="촬영기법 197 · 영화 필터 34 · 프롬프트 조합기 · 연출 7단계">
+<meta property="og:image" content="assets/scene-neon.jpg">
+<meta name="theme-color" content="#07070a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ffc45c'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2307070a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="logo" href="#tech"><span class="mark"><i></i></span><span><b>CINEMA ATLAS</b><small>FILM LANGUAGE · 24 FPS</small></span></a>
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffc45c" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" autocomplete="off" placeholder="검색: 어지러운 · 네온 · 긴장감 · 돌리줌 · 미스트 · 헐리우드 · dolly · 좌→우">
+        <kbd>/</kbd>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab on" data-v="tech">🎬 촬영기법 <span class="n" id="nTech">197</span></button>
+      <button class="tab" data-v="filters">🔍 영화 필터 비교 <span class="n" id="nFil">34</span></button>
+      <button class="tab" data-v="combo">🧩 프롬프트 조합기 <span class="n" id="nCombo">0</span></button>
+      <button class="tab" data-v="guide">📖 연출 7단계 가이드</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="view on" id="v-tech">
+    <div class="hero">
+      <div>
+        <div class="tc">00:00:00:01 · SHOT LIBRARY</div>
+        <h1>느낌으로 말하던 장면을<br><em>영화의 언어</em>로 바꾸세요</h1>
+        <p>카메라 무빙부터 조명·렌즈·편집·연출까지 197개 촬영기법을 <b>살아 움직이는 뷰파인더</b>로 보여줍니다. 모든 기법에 <b>방향(Direction)</b>과 그 심리적 차이, AI 영상·이미지용 영문 프롬프트를 담았습니다.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="sTech">197</b><span>촬영기법</span></div>
+        <div class="stat"><b>15</b><span>세부 차원</span></div>
+        <div class="stat"><b id="sFil">34</b><span>영화 필터</span></div>
+        <div class="stat"><b>3</b><span>실사 베이스 씬</span></div>
+      </div>
+    </div>
+    <div class="filters" id="gChips"></div>
+    <div class="filters" id="dChips"></div>
+    <div class="toolbar"><span id="tCount"></span>
+      <span class="row"><select class="sel" id="lvSel"><option value="">난이도 전체</option><option value="1">기초</option><option value="2">중급</option><option value="3">고급</option></select>
+      <select class="sel" id="srcSel"><option value="">출처 전체</option><option value="24f">24frames 수록 기법</option><option value="add">보강 기법 (추가)</option></select></span></div>
+    <div class="grid" id="tGrid"></div>
+  </section>
+
+  <section class="view" id="v-filters">
+    <div class="hero" style="grid-template-columns:1fr">
+      <div>
+        <div class="tc">00:00:00:02 · LENS FILTER LAB</div>
+        <h1>정상 사진 vs <em>필터 1 · 필터 2 · 필터 3 …</em></h1>
+        <p>영화 현장의 물리 광학 필터와 필름 스톡·LUT 34종을 같은 실사 사진에 픽셀 단위로 적용해 나란히 비교합니다. 카드를 누르면 원본과 드래그 슬라이더로 비교하고, 강도(0~150%)를 조절할 수 있습니다. 내 사진을 올려 테스트해 보세요(사진은 브라우저 안에서만 처리되며 업로드되지 않습니다).</p>
+      </div>
+    </div>
+    <div class="scenes" id="scenes"></div>
+    <div class="filters" id="fChips"></div>
+    <div class="toolbar"><span id="fCount"></span><span class="row"><span style="font-size:12px">카드 강도</span><input type="range" id="gridStr" min="0" max="150" value="100" style="width:140px"><b id="gridStrV" style="font-family:var(--mono);color:var(--amber)">100%</b></span></div>
+    <div class="fgrid" id="fGrid"></div>
+  </section>
+
+  <section class="view" id="v-combo">
+    <div class="hero" style="grid-template-columns:1fr">
+      <div>
+        <div class="tc">00:00:00:03 · COMBO STUDIO</div>
+        <h1>촬영기법 + 방향 + 렌즈 + 조명 + 필터를<br><em>한 줄 프롬프트</em>로</h1>
+        <p>카드의 <b>＋Combo</b> 버튼으로 담거나 여기서 직접 고르세요. 방향(좌→우, Push In, Tilt Up, 시계 방향 오빗 …)까지 영문 프롬프트에 자연스럽게 녹여 Grok Imagine · Veo · Sora · Kling · Midjourney 형식으로 완성합니다.</p>
+      </div>
+    </div>
+    <div class="combo">
+      <div class="slots" id="slots"></div>
+      <div class="outbox">
+        <div class="blk"><h4>PRESETS</h4><div class="presets" id="presets"></div></div>
+        <div class="row"><select class="sel" id="model"><option value="grok">Grok Imagine</option><option value="veo">Google Veo</option><option value="sora">OpenAI Sora</option><option value="kling">Kling</option><option value="mj">Midjourney (이미지)</option></select>
+          <select class="sel" id="ar"><option>16:9</option><option>9:16</option><option>2.39:1</option><option>1:1</option><option>4:5</option></select>
+          <select class="sel" id="dur"><option value="6">6초</option><option value="10" selected>10초</option><option value="15">15초</option></select></div>
+        <textarea class="prompt" id="out" spellcheck="false"></textarea>
+        <div class="row"><button class="btn pri" id="copyOut">📋 프롬프트 복사</button><button class="btn" id="randC">🎲 랜덤 조합</button><button class="btn ghost" id="clearC">초기화</button></div>
+        <div class="blk"><h4>한국어 해설</h4><p id="outKo">슬롯을 채우면 조합 의도를 한국어로 설명해 드립니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-guide">
+    <div class="hero" style="grid-template-columns:1fr">
+      <div>
+        <div class="tc">00:00:00:04 · 7 STEPS TO A FINISHED SHORT</div>
+        <h1>처음이라면 여기서 시작 · <em>연출 7단계</em></h1>
+        <p>시나리오 → 연출(콘티) → 촬영 → 조명·색 → 편집 → 사운드 → AI 제작. 15초 단위로 이어 붙이는 AI 영상(Grok Imagine 등)에 맞춘 실전 흐름입니다. 각 단계의 기법 칩을 누르면 바로 열립니다.</p>
+      </div>
+    </div>
+    <div class="steps" id="steps"></div>
+  </section>
+</main>
+<footer><div class="wrap">CINEMA ATLAS · 24frames.art(166개 기법)를 기반으로 전수 조사 후 31개 실전 기법을 보강·재구성했습니다. 프리뷰 애니메이션과 필터 렌더링은 모두 브라우저 Canvas로 실시간 생성되며, 베이스 사진 3장은 AI로 생성한 저작권 무관 이미지입니다. 필터 결과는 광학 원리를 근사한 시뮬레이션으로 실제 필터·필름과 차이가 있을 수 있습니다. 영화 예시는 널리 알려진 대표 사례입니다.</div></footer>
+
+<div class="modal" id="mT"><div class="mbox" id="mTbox"></div></div>
+<div class="modal" id="mF"><div class="mbox" id="mFbox"></div></div>
+<div class="toast" id="toast"></div>
+<button class="cbadge" id="cbadge">🧩 Combo <span id="cbN">0</span> →</button>
+
+<script src="js/data-techniques.js"></script>
+<script src="js/filters.js"></script>
+<script src="js/preview.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
